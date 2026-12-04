@@ -479,7 +479,7 @@ function reveal() {
             input.value = value;
 
             if (nick) {
-                nick.textContent = value.trim() || "SEU NICK";
+                nick.textContent = value.trim() || "YOUR NICKNAME";
             }
 
             if (counter) {
