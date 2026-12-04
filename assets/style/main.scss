@@ -1,0 +1,54 @@
+@use "sass:meta";
+
+.conteudo-produto > .container {
+    max-width: 100%;
+}
+
+.conteudo-produto > .container .descricao-produto {
+    padding: 0;
+}
+
+.caracteristicas-produto,
+.produtos-relacionados {
+    max-width: 1200px;
+    margin: 50px auto 0 auto;
+}
+
+    #lp-jersey-legacy {
+        margin: 0;
+        padding: 0;
+
+        width: 100%;
+        overflow-x: clip;
+
+        background-color: #000;
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .reveal {
+            position: relative;
+            transform: translateY(150px);
+            opacity: 0;
+            transition: all 2s ease;
+        }
+
+        .reveal.active {
+            transform: translateY(0px);
+            opacity: 1;
+        }
+
+        @include meta.load-css("sections/hero");
+        @include meta.load-css("sections/intro");
+        @include meta.load-css("sections/album");
+        @include meta.load-css("sections/hystory");
+        @include meta.load-css("sections/jersey");
+        @include meta.load-css("sections/especs");
+        @include meta.load-css("sections/custom");
+        @include meta.load-css("sections/closing");
+    }

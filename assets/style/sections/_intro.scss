@@ -1,0 +1,229 @@
+.legacy-intro {
+    --intro-background-y: 0px;
+    --intro-content-y: 0px;
+    --intro-opacity: 1;
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100vw;
+    max-width: none;
+
+    margin-inline: calc(50% - 50vw);
+
+    min-height: 650px;
+    min-height: max(650px, 70svh);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 40px 5%;
+
+    overflow: hidden;
+
+    background: radial-gradient(ellipse at center, #191919 0%, #080808 100%);
+
+    color: #eee;
+    font-family: Arial, Helvetica, sans-serif;
+
+    &__header,
+    &__footer {
+        position: relative;
+        z-index: 2;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        font-size: 10px;
+        letter-spacing: 0.2em;
+
+        color: #777;
+    }
+
+    &__header {
+        border-top: 1px solid #303030;
+        padding-top: 20px;
+    }
+
+    &__footer {
+        border-bottom: 1px solid #303030;
+        padding-bottom: 20px;
+    }
+
+    &__content {
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        flex: 1;
+
+        padding: 80px 0;
+
+        text-align: center;
+    }
+
+    &__background-text {
+        position: absolute;
+
+        top: 50%;
+        left: 50%;
+
+        transform: translate3d(-50%, calc(-65% + var(--intro-background-y)), 0);
+
+        font-size: clamp(80px, 22vw, 340px);
+        font-weight: 900;
+
+        letter-spacing: -0.07em;
+        line-height: 1;
+
+        white-space: nowrap;
+        color: transparent;
+
+        -webkit-text-stroke: 1px #333;
+
+        user-select: none;
+        pointer-events: none;
+    }
+
+    &__description {
+        position: relative;
+        z-index: 1;
+
+        transform: translate3d(0, var(--intro-content-y), 0);
+
+        opacity: var(--intro-opacity);
+
+        h2 {
+            font-size: clamp(32px, 5vw, 80px);
+            font-weight: 700;
+
+            letter-spacing: -0.05em;
+            line-height: 1.1;
+
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: clamp(14px, 1.5vw, 22px);
+
+            color: #999;
+            line-height: 1.5;
+        }
+    }
+
+    &__line {
+        position: relative;
+
+        width: 1px;
+        height: 90px;
+
+        margin-top: 45px;
+
+        background: linear-gradient(to bottom, #777, transparent);
+    }
+
+    // Animação
+
+    &.reveal-ready {
+        .legacy-intro__description {
+            opacity: 0;
+            transform: translate3d(0, 40px, 0);
+
+            transition:
+                opacity 1.2s ease,
+                transform 1.2s ease;
+        }
+
+        .legacy-intro__line {
+            opacity: 0;
+            transform: scaleY(0);
+            transform-origin: top;
+
+            transition:
+                opacity 1s ease 0.3s,
+                transform 1.4s ease 0.3s;
+        }
+
+        &.is-visible {
+            .legacy-intro__description {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+
+            .legacy-intro__line {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+    }
+
+    // Tablet
+
+    @media (max-width: 1024px) {
+        min-height: 550px;
+
+        &__description {
+            h2 {
+                font-size: clamp(32px, 6vw, 64px);
+            }
+        }
+    }
+
+    // Mobile
+
+    @media (max-width: 768px) {
+        min-height: 450px;
+        min-height: max(450px, 55svh);
+
+        padding: 25px 5%;
+
+        &__header,
+        &__footer {
+            font-size: 8px;
+            letter-spacing: 0.1em;
+            gap: 12px;
+        }
+
+        &__background-text {
+            font-size: 23vw;
+        }
+
+        &__description {
+            h2 {
+                font-size: clamp(28px, 8vw, 36px);
+                margin-bottom: 12px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+        }
+
+        &__line {
+            height: 60px;
+            margin-top: 30px;
+        }
+
+        &__content {
+            padding: 60px 0;
+        }
+    }
+
+    // Acessibilidade
+
+    @media (prefers-reduced-motion: reduce) {
+        &.reveal-ready {
+            .legacy-intro__description,
+            .legacy-intro__line {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    }
+}

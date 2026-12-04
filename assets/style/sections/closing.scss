@@ -1,0 +1,232 @@
+.legacy-closing {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-height: 600px;
+
+    padding: 25px 5%;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+    180deg,
+    #0c0c0c 0%,
+    #050505 50%,
+    #000000 100%
+);
+
+    color: #f5f5f5;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    &__header,
+    &__footer {
+        position: relative;
+
+        z-index: 2;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        gap: 16px;
+
+        font-size: 9px;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        line-height: 1.5;
+
+        color: #999;
+
+        span:last-child {
+            text-align: right;
+        }
+    }
+
+    &__header {
+        padding-top: 20px;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    &__footer {
+        padding-bottom: 20px;
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    &__container {
+        position: relative;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        flex: 1;
+
+        width: 100%;
+
+        padding: 100px 0;
+    }
+
+    &__background {
+        position: absolute;
+
+        top: 50%;
+        left: 50%;
+
+        z-index: 0;
+
+        transform: translate(-50%, -50%);
+
+        font-size: clamp(100px, 27vw, 650px);
+        font-weight: 900;
+
+        line-height: 0.85;
+        letter-spacing: -0.08em;
+        white-space: nowrap;
+
+        color: transparent;
+
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+
+        pointer-events: none;
+        user-select: none;
+    }
+
+    &__content {
+        position: relative;
+
+        z-index: 1;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: 22px;
+
+        width: 100%;
+        max-width: 1400px;
+
+        text-align: center;
+    }
+
+    &__mark {
+        display: block;
+
+        height: 50px;
+
+        font-family: Georgia, serif;
+        font-size: 100px;
+        font-weight: 700;
+
+        line-height: 1;
+
+        color: #fed701;
+    }
+
+    &__quote {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: 18px;
+
+        margin: 0;
+        padding: 0;
+
+        font-style: normal;
+        text-transform: uppercase;
+
+        p {
+            font-size: clamp(26px, 6.5vw, 48px);
+            font-weight: 900;
+
+            line-height: 1.15;
+            letter-spacing: -0.045em;
+
+            color: #f5f5f5;
+        }
+
+        strong {
+            display: block;
+
+            font-size: clamp(35px, 9vw, 65px);
+            font-weight: 900;
+
+            line-height: 1;
+            letter-spacing: -0.055em;
+
+            color: #fed701;
+        }
+    }
+
+    &__author {
+        margin-top: 15px;
+
+        font-size: 9px;
+        font-weight: 400;
+
+        line-height: 1.6;
+        letter-spacing: 0.25em;
+
+        text-transform: uppercase;
+
+        color: #999;
+    }
+
+    @media (min-width: 769px) {
+        min-height: 85vh;
+        min-height: 85svh;
+
+        padding: 35px 5%;
+
+        &__header,
+        &__footer {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+        }
+
+        &__container {
+            padding: 120px 0;
+        }
+
+        &__content {
+            gap: 30px;
+        }
+
+        &__mark {
+            height: 70px;
+
+            font-size: 140px;
+        }
+
+        &__quote {
+            gap: 25px;
+
+            p {
+                font-size: clamp(42px, 5vw, 90px);
+            }
+
+            strong {
+                font-size: clamp(60px, 8vw, 150px);
+            }
+        }
+
+        &__author {
+            margin-top: 25px;
+
+            font-size: 12px;
+            letter-spacing: 0.35em;
+        }
+    }
+
+    @media (min-width: 1440px) {
+        min-height: 90vh;
+        min-height: 90svh;
+    }
+}
